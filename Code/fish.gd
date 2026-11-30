@@ -18,7 +18,9 @@ func _ready() -> void:
 
 func change_to_sushi() -> void:
 	AudioManager.create_3d_audio_at_location(position, SoundEffect.SOUND_EFFECT_TYPE.SUSHI_CHIME)
-	fish_sprite.visible = false
-	sushi_sprite.visible = true
 	$Interactable.process_mode = Node.PROCESS_MODE_DISABLED
 	$AnimationPlayer.play("despawn")
+
+func switch_sprites() -> void:
+	fish_sprite.visible = false
+	sushi_sprite.visible = true
